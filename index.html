@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TITAN GYM | Forge Your Ultimate Physique</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            gym: {
+              bg: '#0d0714',
+              surface: '#140a21',
+              card: '#180c29',
+              cardHover: '#211038',
+              border: 'rgba(168, 85, 247, 0.22)',
+              borderStrong: 'rgba(168, 85, 247, 0.55)',
+              accent: '#a855f7',
+              accentLight: '#c084fc',
+              accentDark: '#7e22ce',
+              neon: '#d946ef'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Outfit"', 'sans-serif']
+          },
+          boxShadow: {
+            'neon-purple': '0 0 25px -3px rgba(168, 85, 247, 0.55), 0 0 10px -2px rgba(168, 85, 247, 0.35)',
+            'neon-purple-lg': '0 0 45px -5px rgba(168, 85, 247, 0.65), 0 0 20px -3px rgba(217, 70, 239, 0.45)',
+            'pill-nav': '0 12px 35px -8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(168, 85, 247, 0.2)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Neon Glow & Text Gradient Styles */
+    .neon-text-glow {
+      text-shadow: 0 0 25px rgba(168, 85, 247, 0.75), 0 0 50px rgba(217, 70, 239, 0.45);
+    }
+    .neon-border-glow {
+      box-shadow: 0 0 20px -3px rgba(168, 85, 247, 0.4);
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b1762;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a855f7;
+    }
+
+    /* Range slider styling */
+    input[type=range] {
+      accent-color: #a855f7;
+    }
+
+    /* Subtle grid pattern background */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body class="bg-[#0d0714] bg-grid-pattern text-gray-100 font-sans selection:bg-purple-600 selection:text-white min-h-screen relative overflow-x-hidden antialiased">
+
+  <!-- ================= AMBIENT NEON GLOW BLOBS ================= -->
+  <div class="fixed top-0 left-1/4 -translate-x-1/2 w-[550px] h-[550px] bg-purple-600/15 rounded-full blur-[140px] pointer-events-none -z-10 animate-pulse" style="animation-duration: 8s;"></div>
+  <div class="fixed top-1/3 right-0 w-[500px] h-[500px] bg-fuchsia-600/10 rounded-full blur-[160px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-10 left-10 w-[600px] h-[600px] bg-violet-800/15 rounded-full blur-[180px] pointer-events-none -z-10"></div>
+
+  <!-- ================= 1. FLOATING CAPSULE NAVBAR ================= -->
+  <header class="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-5xl">
+    <div class="relative flex items-center justify-between px-5 sm:px-7 py-3 rounded-full 
+                bg-gradient-to-r from-[#21093a]/90 via-[#130722]/90 to-[#0d0517]/90 
+                border border-purple-500/30 shadow-pill-nav 
+                backdrop-blur-2xl transition-all duration-300">
+      
+      <!-- Brand Logo -->
+      <a href="#home" class="group flex items-center gap-2.5 font-display text-xl font-black tracking-wider text-white">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-fuchsia-600 flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(168,85,247,0.7)] group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <span class="tracking-widest">TITAN<span class="text-purple-400 group-hover:text-fuchsia-400 transition-colors">GYM</span></span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-7 text-xs font-semibold tracking-wider uppercase">
+        <a href="#home" class="text-white hover:text-purple-400 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-purple-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">
+          HOME
+        </a>
+        <a href="#about" class="text-gray-300 hover:text-purple-400 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-purple-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">
+          ABOUT
+        </a>
+        <a href="#bmi" class="text-gray-300 hover:text-purple-400 transition-colors flex items-center gap-1.5 py-1">
+          BMI
+          <span class="text-[10px] bg-purple-500/25 text-purple-300 px-2 py-0.5 rounded-full border border-purple-400/30 font-bold">
+            CALC
+          </span>
+        </a>
+        <a href="#contact" class="text-gray-300 hover:text-purple-400 transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-purple-400 after:scale-x-0 hover:after:scale-x-100 after:transition-transform">
+          CONTACT
+        </a>
+      </nav>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center space-x-2.5 sm:space-x-3">
+        <!-- Quick Call Action -->
+        <a href="tel:+18005558482" 
+           title="Call Titan Gym Hotline"
+           class="w-9 h-9 rounded-full bg-purple-950/70 hover:bg-purple-600/30 border border-purple-500/40 flex items-center justify-center text-purple-300 transition-all hover:scale-110 hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+          <i class="fa-solid fa-phone text-xs"></i>
+        </a>
+
+        <!-- Fast Action / Free Pass Trigger -->
+        <button onclick="openModal()" 
+                title="Claim Free Day Pass"
+                class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white text-xs font-bold uppercase tracking-wider transition-all shadow-[0_0_18px_rgba(168,85,247,0.4)] hover:shadow-neon-purple hover:scale-105">
+          <i class="fa-solid fa-bolt text-yellow-300"></i>
+          <span>Free Pass</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuBtn" 
+                onclick="toggleMobileMenu()" 
+                aria-label="Toggle Navigation Menu"
+                class="md:hidden w-9 h-9 rounded-full bg-purple-950/70 border border-purple-500/40 flex items-center justify-center text-purple-300 focus:outline-none">
+          <i id="menuIcon" class="fa-solid fa-bars text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden mt-2 p-4 rounded-2xl bg-[#160829]/95 border border-purple-500/30 backdrop-blur-2xl shadow-2xl flex flex-col space-y-3 text-center">
+      <a href="#home" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-white hover:text-purple-400 py-1.5 border-b border-purple-500/15">HOME</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-gray-300 hover:text-purple-400 py-1.5 border-b border-purple-500/15">ABOUT</a>
+      <a href="#bmi" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-gray-300 hover:text-purple-400 py-1.5 border-b border-purple-500/15 flex items-center justify-center gap-2">
+        BMI CALCULATOR <span class="text-[10px] bg-purple-500/30 text-purple-300 px-2 py-0.5 rounded-full">REALTIME</span>
+      </a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="text-sm font-semibold tracking-wider text-gray-300 hover:text-purple-400 py-1.5">CONTACT</a>
+      <button onclick="openModal(); toggleMobileMenu();" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white text-xs font-bold uppercase tracking-wider mt-2 shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+        <i class="fa-solid fa-bolt text-yellow-300 mr-1.5"></i> Claim Free Day Pass
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section id="home" class="relative pt-36 sm:pt-44 pb-20 md:pt-48 md:pb-28 px-4 sm:px-6 max-w-7xl mx-auto flex flex-col items-center text-center">
+      
+      <!-- Top Glowing Pill Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-purple-950/70 border border-purple-500/40 text-xs font-bold tracking-wider uppercase text-purple-300 mb-8 shadow-[0_0_20px_rgba(168,85,247,0.25)]">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-fuchsia-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-purple-500"></span>
+        </span>
+        ELITE HIGH-PERFORMANCE TRAINING FACILITY
+      </div>
+
+      <!-- High-Impact Headline -->
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white max-w-5xl leading-[1.08] uppercase">
+        FORGE YOUR <br class="hidden sm:inline">
+        <span class="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-purple-500 bg-clip-text text-transparent neon-text-glow">
+          ULTIMATE PHYSIQUE
+        </span>
+      </h1>
+
+      <!-- Subheadline on strength, coaching, and nutrition -->
+      <p class="mt-6 text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl leading-relaxed font-normal">
+        Engineered for uncompromising athletes. Unleash raw strength through science-backed coaching, progressive hypertrophy protocols, and tailored biometric nutrition.
+      </p>
+
+      <!-- Dual Action Buttons -->
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4 sm:gap-5 w-full max-w-md sm:max-w-none">
+        <!-- Start Free Trial Button (Purple Glow) -->
+        <button onclick="openModal()" 
+                class="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-purple-600 via-purple-500 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-sm tracking-wide transition-all shadow-neon-purple hover:shadow-neon-purple-lg hover:scale-105 active:scale-95 flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-fire text-yellow-300"></i>
+          <span>Start Free Trial</span>
+        </button>
+
+        <!-- Calculate BMI Button (Outline) -->
+        <a href="#bmi" 
+           class="w-full sm:w-auto px-9 py-4 rounded-full bg-[#180a2c]/80 hover:bg-[#251044] border-2 border-purple-500/40 hover:border-purple-400 text-purple-200 hover:text-white font-bold text-sm tracking-wide transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-2 group backdrop-blur-md">
+          <span>Calculate BMI</span>
+          <i class="fa-solid fa-arrow-right text-purple-400 group-hover:translate-x-1 transition-transform"></i>
+        </a>
+      </div>
+
+      <!-- Stat Badges Row -->
+      <div class="mt-16 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full max-w-4xl">
+        
+        <!-- Stat 1 -->
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-[#1b0a2e]/90 to-[#10061d]/90 border border-purple-500/25 backdrop-blur-md hover:border-purple-500/50 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-center gap-2 text-purple-400 text-sm mb-1.5">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">500+</div>
+          <div class="text-[11px] sm:text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Active Members</div>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-[#1b0a2e]/90 to-[#10061d]/90 border border-purple-500/25 backdrop-blur-md hover:border-purple-500/50 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-center gap-2 text-fuchsia-400 text-sm mb-1.5">
+            <i class="fa-solid fa-medal"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-purple-400 tracking-tight">15+</div>
+          <div class="text-[11px] sm:text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Pro Coaches</div>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-[#1b0a2e]/90 to-[#10061d]/90 border border-purple-500/25 backdrop-blur-md hover:border-purple-500/50 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-center gap-2 text-purple-400 text-sm mb-1.5">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">99%</div>
+          <div class="text-[11px] sm:text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Success Rate</div>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="p-5 rounded-2xl bg-gradient-to-b from-[#1b0a2e]/90 to-[#10061d]/90 border border-purple-500/25 backdrop-blur-md hover:border-purple-500/50 transition-all hover:-translate-y-1">
+          <div class="flex items-center justify-center gap-2 text-yellow-400 text-sm mb-1.5">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div class="font-display text-3xl sm:text-4xl font-extrabold text-purple-300 tracking-tight">24/7</div>
+          <div class="text-[11px] sm:text-xs text-gray-400 font-semibold uppercase tracking-wider mt-1">Elite Access</div>
+        </div>
+
+      </div>
+
+      <!-- Visual Showcase Banner / Feature Highlights -->
+      <div class="mt-14 w-full max-w-5xl rounded-3xl p-1 bg-gradient-to-r from-purple-600/30 via-fuchsia-500/40 to-purple-600/30 shadow-[0_20px_60px_rgba(0,0,0,0.8)]">
+        <div class="relative rounded-[22px] bg-[#120620] overflow-hidden p-6 sm:p-10 border border-purple-500/20">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-900/40 border border-purple-500/40 flex items-center justify-center text-purple-300 text-lg shrink-0">
+                <i class="fa-solid fa-weight-hanging"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white font-display">Olympic & Power Lifting</h2>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">Eleiko calibrated plates, competition benches, and custom deadlift platforms.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-fuchsia-900/40 border border-fuchsia-500/40 flex items-center justify-center text-fuchsia-300 text-lg shrink-0">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white font-display">Metabolic HIIT Zone</h2>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">Curved treadmills, Rogue echo bikes, ski ergs, and biometric heart tracking.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-900/40 border border-purple-500/40 flex items-center justify-center text-purple-300 text-lg shrink-0">
+                <i class="fa-solid fa-apple-whole"></i>
+              </div>
+              <div>
+                <h2 class="text-base font-bold text-white font-display">Macro & Nutrition Lab</h2>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed">Personalized macro meal plans and certified sports nutritionists in house.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= 3. ABOUT SECTION ================= -->
+    <section id="about" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="inline-block text-xs font-bold tracking-widest text-purple-400 uppercase bg-purple-950/60 px-3.5 py-1 rounded-full border border-purple-500/30">
+          The Titan Difference
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-3 tracking-tight">
+          BUILT FOR ATHLETES WHO DEMAND MORE
+        </h2>
+        <p class="text-sm sm:text-base text-gray-400 mt-3 max-w-xl mx-auto">
+          We combine cutting-edge biomechanics with elite human coaching to guarantee measurable strength, hypertrophy, and body composition changes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Card 1 -->
+        <div class="group relative rounded-3xl bg-gradient-to-b from-[#180a2b] to-[#10051e] border border-purple-500/25 p-8 hover:border-purple-400 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(168,85,247,0.2)]">
+          <div class="w-14 h-14 rounded-2xl bg-purple-600/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-2xl group-hover:bg-purple-600 group-hover:text-white transition-all shadow-[0_0_15px_rgba(168,85,247,0.3)] mb-6">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
+            Biomechanic Analysis
+          </h3>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            Every member undergoes dynamic movement screening to diagnose mobility restrictions, optimize bar path, and prevent sports injuries.
+          </p>
+          <ul class="mt-6 space-y-2.5 text-xs text-gray-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Video form breakdown</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Joint range assessments</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Customized injury prehab</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 (Featured) -->
+        <div class="group relative rounded-3xl bg-gradient-to-b from-[#250d44] to-[#140625] border-2 border-purple-500/50 p-8 shadow-neon-purple hover:border-fuchsia-400 transition-all duration-300 hover:-translate-y-2">
+          <div class="absolute -top-3 right-6 bg-gradient-to-r from-purple-500 to-fuchsia-500 text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow-[0_0_15px_rgba(168,85,247,0.6)]">
+            Core Method
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-fuchsia-600/25 border border-fuchsia-400/40 flex items-center justify-center text-fuchsia-300 text-2xl group-hover:bg-fuchsia-600 group-hover:text-white transition-all shadow-[0_0_20px_rgba(217,70,239,0.4)] mb-6">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white group-hover:text-fuchsia-300 transition-colors">
+            Hypertrophy & Strength
+          </h3>
+          <p class="text-sm text-gray-300 mt-3 leading-relaxed">
+            Periodized training cycles designed for progressive overload. Log every repetition, RPE, and velocity through our proprietary app.
+          </p>
+          <ul class="mt-6 space-y-2.5 text-xs text-gray-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-fuchsia-400"></i> RPE-based load scaling</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-fuchsia-400"></i> Hypertrophy volume targets</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-fuchsia-400"></i> Deload & recovery planning</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group relative rounded-3xl bg-gradient-to-b from-[#180a2b] to-[#10051e] border border-purple-500/25 p-8 hover:border-purple-400 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_15px_35px_rgba(168,85,247,0.2)]">
+          <div class="w-14 h-14 rounded-2xl bg-purple-600/20 border border-purple-400/30 flex items-center justify-center text-purple-300 text-2xl group-hover:bg-purple-600 group-hover:text-white transition-all shadow-[0_0_15px_rgba(168,85,247,0.3)] mb-6">
+            <i class="fa-solid fa-dna"></i>
+          </div>
+          <h3 class="font-display text-xl font-bold text-white group-hover:text-purple-300 transition-colors">
+            Metabolic Fueling
+          </h3>
+          <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+            Diet is 70% of the game. Our sports nutritionists calibrate your calories, macronutrient balance, and supplementation for peak performance.
+          </p>
+          <ul class="mt-6 space-y-2.5 text-xs text-gray-300">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Custom macro prescriptions</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Workout nutrient timing</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-purple-400"></i> Weekly body fat monitoring</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. INTERACTIVE BMI CALCULATOR SECTION ================= -->
+    <section id="bmi" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto scroll-mt-28">
+      
+      <!-- Section Header -->
+      <div class="text-center mb-12">
+        <span class="inline-block text-xs font-bold tracking-widest text-purple-400 uppercase bg-purple-950/60 px-3.5 py-1 rounded-full border border-purple-500/30">
+          Biometric Analysis
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mt-3 tracking-tight">
+          CALCULATE YOUR BODY MASS INDEX
+        </h2>
+        <p class="text-sm sm:text-base text-gray-400 mt-3 max-w-xl mx-auto">
+          Input your measurements below to calculate your Body Mass Index (BMI), identify your optimal weight bracket, and unlock targeted workout protocols.
+        </p>
+      </div>
+
+      <!-- Main Calculator Glass Card -->
+      <div class="relative bg-gradient-to-br from-[#1a0a2e]/95 via-[#130722]/95 to-[#0e0518]/95 border border-purple-500/30 rounded-3xl p-6 sm:p-10 shadow-[0_15px_50px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+        
+        <!-- Unit Toggle Tabs: Metric (cm/kg) vs Imperial (ft/lbs) -->
+        <div class="flex items-center justify-between pb-6 mb-8 border-b border-purple-500/20 flex-wrap gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-purple-300 uppercase tracking-wider">Unit System:</span>
+          </div>
+
+          <div class="inline-flex p-1 rounded-full bg-[#10051e] border border-purple-500/30 shadow-inner">
+            <button id="btnMetric" 
+                    onclick="switchUnit('metric')" 
+                    class="px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]">
+              Metric (cm / kg)
+            </button>
+            <button id="btnImperial" 
+                    onclick="switchUnit('imperial')" 
+                    class="px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all text-gray-400 hover:text-white">
+              Imperial (ft / lbs)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          
+          <!-- LEFT COLUMN: INPUTS -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
+            
+            <!-- METRIC INPUT GROUP -->
+            <div id="metricGroup" class="space-y-6">
+              
+              <!-- Metric Height -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="heightCmInput" class="text-sm font-semibold text-gray-200">Height</label>
+                  <span class="text-xs font-mono font-bold text-purple-400 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-500/30" id="heightCmVal">175 cm</span>
+                </div>
+                <div class="relative">
+                  <input type="number" id="heightCmInput" min="50" max="250" value="175"
+                         class="w-full bg-[#120521] border border-purple-500/30 focus:border-purple-400 rounded-2xl px-5 py-3.5 text-white font-mono text-base placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all"
+                         placeholder="e.g. 175"
+                         oninput="handleMetricInput()" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-purple-400 bg-purple-950/80 px-2 py-1 rounded">cm</span>
+                </div>
+                <input type="range" id="heightCmSlider" min="120" max="220" value="175" 
+                       class="w-full mt-2 cursor-pointer h-1.5 bg-purple-950 rounded-lg appearance-none"
+                       oninput="handleMetricSliderHeight()" />
+              </div>
+
+              <!-- Metric Weight -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="weightKgInput" class="text-sm font-semibold text-gray-200">Weight</label>
+                  <span class="text-xs font-mono font-bold text-purple-400 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-500/30" id="weightKgVal">72 kg</span>
+                </div>
+                <div class="relative">
+                  <input type="number" id="weightKgInput" min="20" max="300" value="72"
+                         class="w-full bg-[#120521] border border-purple-500/30 focus:border-purple-400 rounded-2xl px-5 py-3.5 text-white font-mono text-base placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all"
+                         placeholder="e.g. 72"
+                         oninput="handleMetricInput()" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-purple-400 bg-purple-950/80 px-2 py-1 rounded">kg</span>
+                </div>
+                <input type="range" id="weightKgSlider" min="35" max="160" value="72" 
+                       class="w-full mt-2 cursor-pointer h-1.5 bg-purple-950 rounded-lg appearance-none"
+                       oninput="handleMetricSliderWeight()" />
+              </div>
+
+            </div>
+
+            <!-- IMPERIAL INPUT GROUP (Hidden by default) -->
+            <div id="imperialGroup" class="space-y-6 hidden">
+              
+              <!-- Imperial Height (Feet & Inches) -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label class="text-sm font-semibold text-gray-200">Height (Feet & Inches)</label>
+                  <span class="text-xs font-mono font-bold text-purple-400 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-500/30" id="imperialHeightVal">5 ft 9 in</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="relative">
+                    <input type="number" id="heightFtInput" min="3" max="8" value="5"
+                           class="w-full bg-[#120521] border border-purple-500/30 focus:border-purple-400 rounded-2xl px-5 py-3.5 text-white font-mono text-base focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all"
+                           oninput="handleImperialInput()" />
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-purple-400 bg-purple-950/80 px-2 py-1 rounded">ft</span>
+                  </div>
+                  <div class="relative">
+                    <input type="number" id="heightInInput" min="0" max="11" value="9"
+                           class="w-full bg-[#120521] border border-purple-500/30 focus:border-purple-400 rounded-2xl px-5 py-3.5 text-white font-mono text-base focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all"
+                           oninput="handleImperialInput()" />
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-purple-400 bg-purple-950/80 px-2 py-1 rounded">in</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Imperial Weight (lbs) -->
+              <div>
+                <div class="flex justify-between items-center mb-2">
+                  <label for="weightLbsInput" class="text-sm font-semibold text-gray-200">Weight</label>
+                  <span class="text-xs font-mono font-bold text-purple-400 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-500/30" id="weightLbsVal">158 lbs</span>
+                </div>
+                <div class="relative">
+                  <input type="number" id="weightLbsInput" min="60" max="600" value="158"
+                         class="w-full bg-[#120521] border border-purple-500/30 focus:border-purple-400 rounded-2xl px-5 py-3.5 text-white font-mono text-base focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all"
+                         oninput="handleImperialInput()" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-purple-400 bg-purple-950/80 px-2 py-1 rounded">lbs</span>
+                </div>
+                <input type="range" id="weightLbsSlider" min="80" max="350" value="158" 
+                       class="w-full mt-2 cursor-pointer h-1.5 bg-purple-950 rounded-lg appearance-none"
+                       oninput="handleImperialSliderWeight()" />
+              </div>
+
+            </div>
+
+            <!-- Recalculate Trigger Button -->
+            <button onclick="calculateBMI()" 
+                    class="w-full py-4 rounded-2xl bg-gradient-to-r from-purple-600 via-purple-500 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-sm tracking-wider uppercase transition-all shadow-neon-purple hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-calculator text-base"></i>
+              <span>Recalculate BMI Now</span>
+            </button>
+
+            <!-- Quick Reference Spectrum Scale -->
+            <div class="pt-4 border-t border-purple-500/20">
+              <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2 flex justify-between">
+                <span>WHO Standard BMI Categories</span>
+                <span class="text-purple-300">Target Range: 18.5 – 24.9</span>
+              </div>
+              
+              <!-- Colored spectrum bar -->
+              <div class="w-full h-2.5 rounded-full bg-[#0e0419] overflow-hidden flex">
+                <div class="h-full bg-blue-400 flex-1" title="Underweight (&lt; 18.5)"></div>
+                <div class="h-full bg-emerald-400 flex-[1.5]" title="Normal (18.5 - 24.9)"></div>
+                <div class="h-full bg-amber-400 flex-1" title="Overweight (25 - 29.9)"></div>
+                <div class="h-full bg-rose-500 flex-1" title="Obese (&gt;= 30)"></div>
+              </div>
+
+              <!-- Legend -->
+              <div class="grid grid-cols-4 gap-1 text-center text-[10px] sm:text-[11px] mt-2 font-medium">
+                <div class="text-blue-400">&lt; 18.5<br><span class="text-gray-400">Underweight</span></div>
+                <div class="text-emerald-400">18.5 - 24.9<br><span class="text-gray-400">Normal</span></div>
+                <div class="text-amber-400">25 - 29.9<br><span class="text-gray-400">Overweight</span></div>
+                <div class="text-rose-400">&ge; 30<br><span class="text-gray-400">Obese</span></div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT COLUMN: DYNAMIC RESULTS CARD -->
+          <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#160728]/95 to-[#0e031c]/95 border border-purple-500/30 p-6 sm:p-7 relative overflow-hidden shadow-2xl">
+            
+            <!-- Glow background circle -->
+            <div id="resultGlow" class="absolute -top-10 -right-10 w-48 h-48 bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none transition-all duration-500"></div>
+
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-widest text-purple-300 font-bold">Your Calculated BMI</span>
+                <span class="text-[10px] text-gray-400 font-mono" id="calculationTimestamp">Live Updated</span>
+              </div>
+
+              <!-- Animated BMI Score -->
+              <div class="my-4 text-center">
+                <div id="bmiScore" class="font-display text-6xl sm:text-7xl font-black text-white tracking-tight drop-shadow-[0_0_25px_rgba(168,85,247,0.5)]">
+                  23.5
+                </div>
+
+                <!-- Status Badge with Dynamic Color -->
+                <div id="bmiBadge" class="inline-flex items-center gap-1.5 mt-3 px-5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span id="bmiBadgeText">Normal Weight</span>
+                </div>
+              </div>
+
+              <!-- Dynamic Interactive Position Meter -->
+              <div class="my-5 p-3 rounded-xl bg-[#0f041d] border border-purple-500/20">
+                <div class="flex justify-between text-[10px] text-gray-400 font-mono mb-1.5">
+                  <span>14 (Min)</span>
+                  <span class="text-purple-300 font-semibold" id="meterCurrentValue">BMI: 23.5</span>
+                  <span>40+ (Max)</span>
+                </div>
+                <div class="relative w-full h-2 rounded-full bg-gray-800">
+                  <div class="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500 via-emerald-400 via-amber-400 to-rose-500 opacity-60"></div>
+                  <!-- Needle pointer -->
+                  <div id="meterNeedle" 
+                       class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-white border-2 border-purple-500 shadow-[0_0_10px_#a855f7] transition-all duration-300"
+                       style="left: 41%;"></div>
+                </div>
+              </div>
+
+              <!-- Recommended Weight Target Range -->
+              <div class="p-3.5 rounded-xl bg-purple-950/40 border border-purple-500/25 mb-4 text-xs">
+                <div class="flex items-center justify-between text-gray-300">
+                  <span class="font-semibold text-purple-300">Optimal Weight for Your Height:</span>
+                  <span id="idealWeightRange" class="font-mono font-bold text-white">56.7 – 76.3 kg</span>
+                </div>
+              </div>
+
+              <!-- Personalized Workout & Nutrition Recommendations -->
+              <div class="mt-2 text-left">
+                <h4 class="text-xs uppercase font-bold tracking-wider text-purple-300 flex items-center gap-2 mb-2">
+                  <i class="fa-solid fa-bullseye text-fuchsia-400"></i>
+                  Tailored Prescription:
+                </h4>
+                <p id="bmiAdvice" class="text-xs text-gray-300 leading-relaxed font-normal">
+                  Excellent metric! You are in the optimal weight bracket. Focus on progressive compound resistance training (3-4x/week) and balanced macronutrients for athletic conditioning.
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Link in Result Box -->
+            <div class="mt-6 pt-4 border-t border-purple-500/20 flex items-center justify-between">
+              <button onclick="openModal()" class="text-xs text-purple-300 hover:text-white font-bold flex items-center gap-1.5 transition-colors group">
+                <span>Claim Personalized Workout Plan</span>
+                <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+              </button>
+              <span class="text-[10px] text-gray-500 uppercase tracking-wider">Coach Verified</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= 5. CONTACT & FREE TRIAL SECTION ================= -->
+    <section id="contact" class="py-20 px-4 sm:px-6 max-w-7xl mx-auto">
+      <div class="relative rounded-3xl bg-gradient-to-r from-[#21093c] via-[#140626] to-[#0d0418] border border-purple-500/30 p-8 sm:p-12 md:p-16 shadow-[0_20px_60px_rgba(0,0,0,0.9)] overflow-hidden">
+        
+        <!-- Glows -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-fuchsia-600/20 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Contact Left: Gym Details -->
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-block text-xs font-bold tracking-widest text-purple-400 uppercase bg-purple-950/80 px-3.5 py-1 rounded-full border border-purple-500/30">
+              Get In Touch
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+              READY TO IGNITE YOUR TRANSFORMATION?
+            </h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-lg">
+              Visit our flagship facility, tour our biometric training floors, or speak directly with our head coaches today.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <div class="flex items-center gap-4 text-sm text-gray-300">
+                <div class="w-10 h-10 rounded-full bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <div class="text-white font-bold">TITAN Flagship HQ</div>
+                  <div class="text-xs text-gray-400">742 Neon Boulevard, Metro Fitness District</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 text-sm text-gray-300">
+                <div class="w-10 h-10 rounded-full bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                  <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                  <div class="text-white font-bold">Toll Free Hotline</div>
+                  <div class="text-xs text-gray-400">+1 (800) 555-TITAN (8482)</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 text-sm text-gray-300">
+                <div class="w-10 h-10 rounded-full bg-purple-950/80 border border-purple-500/30 flex items-center justify-center text-purple-400 shrink-0">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="text-white font-bold">VIP Coaching Desk</div>
+                  <div class="text-xs text-gray-400">coaching@titangym.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Right: Form -->
+          <div class="lg:col-span-6 bg-[#120521]/90 border border-purple-500/30 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl">
+            <h3 class="text-xl font-display font-bold text-white mb-2">Claim Your 3-Day VIP Pass</h3>
+            <p class="text-xs text-gray-400 mb-6">Zero commitment. Experience unlimited equipment and coaching access.</p>
+
+            <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Full Name</label>
+                <input type="text" required placeholder="Alexander Stone"
+                       class="w-full bg-[#0d0418] border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Email Address</label>
+                <input type="email" required placeholder="alex@domain.com"
+                       class="w-full bg-[#0d0418] border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Primary Fitness Goal</label>
+                <select class="w-full bg-[#0d0418] border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-purple-500/30 transition-all">
+                  <option value="hypertrophy">Muscle Hypertrophy & Bulking</option>
+                  <option value="strength">Raw Power & Strength Lifting</option>
+                  <option value="fatloss">Fat Loss & Metabolic Conditioning</option>
+                  <option value="mobility">Athletic Performance & Longevity</option>
+                </select>
+              </div>
+
+              <button type="submit" 
+                      class="w-full mt-2 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-neon-purple hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2">
+                <span>Submit & Activate Pass</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-purple-500/20 bg-[#090310] py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      
+      <!-- Brand -->
+      <div class="flex items-center gap-2 font-display text-lg font-black tracking-wider text-white">
+        <div class="w-7 h-7 rounded-md bg-purple-600 flex items-center justify-center text-white text-xs shadow-[0_0_10px_rgba(168,85,247,0.7)]">
+          <i class="fa-solid fa-dumbbell"></i>
+        </div>
+        <span>TITAN<span class="text-purple-400">GYM</span></span>
+      </div>
+
+      <!-- Copyright & Info -->
+      <p class="text-xs text-gray-500">
+        &copy; 2026 TITAN GYM Performance Centers. All rights reserved. Built for relentless strength.
+      </p>
+
+      <!-- Social Links -->
+      <div class="flex items-center space-x-4 text-gray-400">
+        <a href="#home" class="w-8 h-8 rounded-full bg-[#180829] border border-purple-500/20 hover:border-purple-400 hover:text-purple-300 flex items-center justify-center transition-all hover:scale-110">
+          <i class="fa-brands fa-instagram text-xs"></i>
+        </a>
+        <a href="#home" class="w-8 h-8 rounded-full bg-[#180829] border border-purple-500/20 hover:border-purple-400 hover:text-purple-300 flex items-center justify-center transition-all hover:scale-110">
+          <i class="fa-brands fa-youtube text-xs"></i>
+        </a>
+        <a href="#home" class="w-8 h-8 rounded-full bg-[#180829] border border-purple-500/20 hover:border-purple-400 hover:text-purple-300 flex items-center justify-center transition-all hover:scale-110">
+          <i class="fa-brands fa-tiktok text-xs"></i>
+        </a>
+        <a href="#home" class="w-8 h-8 rounded-full bg-[#180829] border border-purple-500/20 hover:border-purple-400 hover:text-purple-300 flex items-center justify-center transition-all hover:scale-110">
+          <i class="fa-brands fa-x-twitter text-xs"></i>
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: START FREE TRIAL ================= -->
+  <div id="trialModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="relative w-full max-w-lg rounded-3xl bg-gradient-to-br from-[#1b092f] to-[#0e0419] border border-purple-500/40 p-8 shadow-[0_0_60px_rgba(168,85,247,0.3)] transform scale-95 transition-transform duration-300" id="modalBox">
+      
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-purple-950/60 border border-purple-500/30 text-gray-400 hover:text-white flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-purple-600/30 border border-purple-400/40 text-purple-300 text-xl flex items-center justify-center mx-auto mb-3 shadow-[0_0_20px_rgba(168,85,247,0.4)]">
+          <i class="fa-solid fa-ticket"></i>
+        </div>
+        <h3 class="font-display text-2xl font-black text-white">Start Your 3-Day Free Trial</h3>
+        <p class="text-xs text-gray-400 mt-1">Unlock full access to our strength floors, coaching staff, and locker amenities.</p>
+      </div>
+
+      <form onsubmit="handleModalSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">Your Name</label>
+          <input type="text" required placeholder="Jordan Hayes" class="w-full bg-[#110521] border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">Phone Number</label>
+          <input type="tel" required placeholder="(555) 000-1234" class="w-full bg-[#110521] border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1">Preferred Time of Training</label>
+          <select class="w-full bg-[#110521] border border-purple-500/30 focus:border-purple-400 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+            <option>Early Morning (6 AM - 9 AM)</option>
+            <option>Midday Power Hour (11 AM - 2 PM)</option>
+            <option>Evening Rush (5 PM - 8 PM)</option>
+            <option>Night Owl (9 PM - 24/7)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:from-purple-500 hover:to-fuchsia-500 text-white font-bold text-xs uppercase tracking-wider transition-all shadow-neon-purple hover:scale-[1.02]">
+          Confirm Free VIP Access
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 flex items-center gap-3 px-5 py-3 rounded-2xl bg-purple-900 border border-purple-400 text-white shadow-[0_0_25px_rgba(168,85,247,0.7)] text-sm">
+    <i class="fa-solid fa-circle-check text-green-400 text-lg"></i>
+    <span id="toastMsg">Action completed successfully!</span>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // State management
+    let currentUnit = 'metric'; // 'metric' or 'imperial'
+
+    // DOM Elements
+    const metricGroup = document.getElementById('metricGroup');
+    const imperialGroup = document.getElementById('imperialGroup');
+    const btnMetric = document.getElementById('btnMetric');
+    const btnImperial = document.getElementById('btnImperial');
+
+    const heightCmInput = document.getElementById('heightCmInput');
+    const heightCmSlider = document.getElementById('heightCmSlider');
+    const heightCmVal = document.getElementById('heightCmVal');
+
+    const weightKgInput = document.getElementById('weightKgInput');
+    const weightKgSlider = document.getElementById('weightKgSlider');
+    const weightKgVal = document.getElementById('weightKgVal');
+
+    const heightFtInput = document.getElementById('heightFtInput');
+    const heightInInput = document.getElementById('heightInInput');
+    const imperialHeightVal = document.getElementById('imperialHeightVal');
+
+    const weightLbsInput = document.getElementById('weightLbsInput');
+    const weightLbsSlider = document.getElementById('weightLbsSlider');
+    const weightLbsVal = document.getElementById('weightLbsVal');
+
+    const bmiScoreEl = document.getElementById('bmiScore');
+    const bmiBadgeEl = document.getElementById('bmiBadge');
+    const bmiBadgeTextEl = document.getElementById('bmiBadgeText');
+    const bmiAdviceEl = document.getElementById('bmiAdvice');
+    const idealWeightRangeEl = document.getElementById('idealWeightRange');
+    const meterNeedleEl = document.getElementById('meterNeedle');
+    const meterCurrentValueEl = document.getElementById('meterCurrentValue');
+    const resultGlowEl = document.getElementById('resultGlow');
+
+    // Unit switcher
+    function switchUnit(unit) {
+      currentUnit = unit;
+      if (unit === 'metric') {
+        metricGroup.classList.remove('hidden');
+        imperialGroup.classList.add('hidden');
+        btnMetric.className = "px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]";
+        btnImperial.className = "px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all text-gray-400 hover:text-white";
+        
+        // Sync imperial values to metric
+        const totalInches = (parseFloat(heightFtInput.value) || 0) * 12 + (parseFloat(heightInInput.value) || 0);
+        if (totalInches > 0) {
+          const cm = Math.round(totalInches * 2.54);
+          heightCmInput.value = cm;
+          heightCmSlider.value = cm;
+          heightCmVal.textContent = cm + " cm";
+        }
+        const lbs = parseFloat(weightLbsInput.value) || 0;
+        if (lbs > 0) {
+          const kg = Math.round(lbs / 2.20462);
+          weightKgInput.value = kg;
+          weightKgSlider.value = kg;
+          weightKgVal.textContent = kg + " kg";
+        }
+      } else {
+        metricGroup.classList.add('hidden');
+        imperialGroup.classList.remove('hidden');
+        btnImperial.className = "px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]";
+        btnMetric.className = "px-5 py-2 rounded-full text-xs font-bold tracking-wider uppercase transition-all text-gray-400 hover:text-white";
+
+        // Sync metric values to imperial
+        const cm = parseFloat(heightCmInput.value) || 0;
+        if (cm > 0) {
+          const totalInches = cm / 2.54;
+          const ft = Math.floor(totalInches / 12);
+          const inch = Math.round(totalInches % 12);
+          heightFtInput.value = ft;
+          heightInInput.value = inch;
+          imperialHeightVal.textContent = `${ft} ft ${inch} in`;
+        }
+        const kg = parseFloat(weightKgInput.value) || 0;
+        if (kg > 0) {
+          const lbs = Math.round(kg * 2.20462);
+          weightLbsInput.value = lbs;
+          weightLbsSlider.value = lbs;
+          weightLbsVal.textContent = lbs + " lbs";
+        }
+      }
+      calculateBMI();
+    }
+
+    // Handlers for Metric
+    function handleMetricInput() {
+      const h = parseFloat(heightCmInput.value) || 0;
+      const w = parseFloat(weightKgInput.value) || 0;
+      heightCmSlider.value = h;
+      weightKgSlider.value = w;
+      heightCmVal.textContent = h + " cm";
+      weightKgVal.textContent = w + " kg";
+      calculateBMI();
+    }
+
+    function handleMetricSliderHeight() {
+      heightCmInput.value = heightCmSlider.value;
+      heightCmVal.textContent = heightCmSlider.value + " cm";
+      calculateBMI();
+    }
+
+    function handleMetricSliderWeight() {
+      weightKgInput.value = weightKgSlider.value;
+      weightKgVal.textContent = weightKgSlider.value + " kg";
+      calculateBMI();
+    }
+
+    // Handlers for Imperial
+    function handleImperialInput() {
+      const ft = parseFloat(heightFtInput.value) || 0;
+      const inch = parseFloat(heightInInput.value) || 0;
+      const lbs = parseFloat(weightLbsInput.value) || 0;
+      imperialHeightVal.textContent = `${ft} ft ${inch} in`;
+      weightLbsSlider.value = lbs;
+      weightLbsVal.textContent = lbs + " lbs";
+      calculateBMI();
+    }
+
+    function handleImperialSliderWeight() {
+      weightLbsInput.value = weightLbsSlider.value;
+      weightLbsVal.textContent = weightLbsSlider.value + " lbs";
+      calculateBMI();
+    }
+
+    // Core Calculation Logic
+    function calculateBMI() {
+      let bmi = 0;
+      let heightMeters = 0;
+      let heightDisplay = "";
+
+      if (currentUnit === 'metric') {
+        const heightCm = parseFloat(heightCmInput.value);
+        const weightKg = parseFloat(weightKgInput.value);
+
+        if (!heightCm || !weightKg || heightCm <= 0 || weightKg <= 0) return;
+
+        heightMeters = heightCm / 100;
+        bmi = weightKg / (heightMeters * heightMeters);
+        heightDisplay = heightCm + " cm";
+
+        // Ideal weight range (18.5 to 24.9)
+        const minKg = (18.5 * heightMeters * heightMeters).toFixed(1);
+        const maxKg = (24.9 * heightMeters * heightMeters).toFixed(1);
+        idealWeightRangeEl.textContent = `${minKg} – ${maxKg} kg`;
+      } else {
+        const ft = parseFloat(heightFtInput.value) || 0;
+        const inch = parseFloat(heightInInput.value) || 0;
+        const weightLbs = parseFloat(weightLbsInput.value) || 0;
+
+        const totalInches = (ft * 12) + inch;
+        if (totalInches <= 0 || weightLbs <= 0) return;
+
+        bmi = (703 * weightLbs) / (totalInches * totalInches);
+        heightMeters = (totalInches * 2.54) / 100;
+        heightDisplay = `${ft} ft ${inch} in`;
+
+        // Ideal weight range in lbs
+        const minLbs = Math.round((18.5 * totalInches * totalInches) / 703);
+        const maxLbs = Math.round((24.9 * totalInches * totalInches) / 703);
+        idealWeightRangeEl.textContent = `${minLbs} – ${maxLbs} lbs`;
+      }
+
+      const formattedBmi = bmi.toFixed(1);
+      bmiScoreEl.textContent = formattedBmi;
+      meterCurrentValueEl.textContent = `BMI: ${formattedBmi}`;
+
+      // Calculate meter position percentage (Min 14, Max 38)
+      const minScale = 14;
+      const maxScale = 38;
+      let percent = ((bmi - minScale) / (maxScale - minScale)) * 100;
+      percent = Math.max(3, Math.min(97, percent));
+      meterNeedleEl.style.left = `${percent}%`;
+
+      // Health Category Classifications
+      if (bmi < 18.5) {
+        // Underweight
+        bmiBadgeTextEl.textContent = "Underweight";
+        bmiBadgeEl.className = "inline-flex items-center gap-1.5 mt-3 px-5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-blue-500/20 text-blue-400 border border-blue-500/40 shadow-[0_0_15px_rgba(59,130,246,0.3)] transition-all";
+        resultGlowEl.className = "absolute -top-10 -right-10 w-48 h-48 bg-blue-500/15 rounded-full blur-[80px] pointer-events-none transition-all duration-500";
+        bmiAdviceEl.innerHTML = "You are currently below recommended lean mass. <strong class='text-white'>Prescription:</strong> Prioritize hypertrophic strength routines (squats, bench, deadlifts) coupled with a 350-500 kcal surplus rich in amino acids and clean complex carbs.";
+      } else if (bmi >= 18.5 && bmi <= 24.9) {
+        // Normal
+        bmiBadgeTextEl.textContent = "Optimal / Healthy";
+        bmiBadgeEl.className = "inline-flex items-center gap-1.5 mt-3 px-5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shadow-[0_0_15px_rgba(16,185,129,0.3)] transition-all";
+        resultGlowEl.className = "absolute -top-10 -right-10 w-48 h-48 bg-emerald-500/15 rounded-full blur-[80px] pointer-events-none transition-all duration-500";
+        bmiAdviceEl.innerHTML = "Outstanding body composition baseline! <strong class='text-white'>Prescription:</strong> Maintain athletic conditioning with progressive overload resistance training 4 days/week and optimal protein intake (1.6g-2.0g per kg).";
+      } else if (bmi >= 25.0 && bmi <= 29.9) {
+        // Overweight
+        bmiBadgeTextEl.textContent = "Overweight";
+        bmiBadgeEl.className = "inline-flex items-center gap-1.5 mt-3 px-5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-amber-500/20 text-amber-400 border border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.3)] transition-all";
+        resultGlowEl.className = "absolute -top-10 -right-10 w-48 h-48 bg-amber-500/15 rounded-full blur-[80px] pointer-events-none transition-all duration-500";
+        bmiAdviceEl.innerHTML = "Slightly elevated body mass index. <strong class='text-white'>Prescription:</strong> Combine heavy compound resistance with 20-30 min High-Intensity Interval Training (HIIT) 2x/week and a modest 300 kcal deficit while keeping protein high.";
+      } else {
+        // Obese
+        bmiBadgeTextEl.textContent = "High Risk / Obese";
+        bmiBadgeEl.className = "inline-flex items-center gap-1.5 mt-3 px-5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-widest bg-rose-500/20 text-rose-400 border border-rose-500/40 shadow-[0_0_15px_rgba(244,63,94,0.3)] transition-all";
+        resultGlowEl.className = "absolute -top-10 -right-10 w-48 h-48 bg-rose-500/15 rounded-full blur-[80px] pointer-events-none transition-all duration-500";
+        bmiAdviceEl.innerHTML = "Significantly elevated metric. <strong class='text-white'>Prescription:</strong> Work with our 1-on-1 certified coaches on low-impact joint conditioning (sled pushes, rowing, swimming) and structured sustainable nutrition coaching.";
+      }
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      menu.classList.toggle('hidden');
+      if (menu.classList.contains('hidden')) {
+        icon.className = "fa-solid fa-bars text-sm";
+      } else {
+        icon.className = "fa-solid fa-xmark text-sm";
+      }
+    }
+
+    // Modal Handling
+    const trialModal = document.getElementById('trialModal');
+    const modalBox = document.getElementById('modalBox');
+
+    function openModal() {
+      trialModal.classList.remove('pointer-events-none', 'opacity-0');
+      trialModal.classList.add('opacity-100');
+      modalBox.classList.remove('scale-95');
+      modalBox.classList.add('scale-100');
+    }
+
+    function closeModal() {
+      trialModal.classList.add('opacity-0');
+      modalBox.classList.add('scale-95');
+      modalBox.classList.remove('scale-100');
+      setTimeout(() => {
+        trialModal.classList.add('pointer-events-none');
+      }, 300);
+    }
+
+    // Close modal on click outside
+    trialModal.addEventListener('click', (e) => {
+      if (e.target === trialModal) closeModal();
+    });
+
+    // Toast notification helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 4000);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      showToast("VIP Pass Request Confirmed! Our team will text your pass code.");
+      e.target.reset();
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      closeModal();
+      showToast("Your 3-Day Free Trial has been registered! Check your phone.");
+      e.target.reset();
+    }
+
+    // Initial calculation on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateBMI();
+    });
+  </script>
+</body>
+</html>
